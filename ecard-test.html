@@ -5518,7 +5518,7 @@ function axQuestions(pd,questions){
       } else Swal.fire('ข้อผิดพลาด',(result&&result.message)||'ไม่สามารถสร้าง QR Code ได้ กรุณาลองใหม่','error');
 
     }).withFailureHandler(function(e){Swal.close();Swal.fire('ข้อผิดพลาด',e.message||'ไม่สามารถส่งข้อมูลได้','error');})
-      .createAdvanceDonationQRServerSide(data,navigator.userAgent);
+      .createAdvanceDonationQRServerSide(ECARD_TOKEN,data,navigator.userAgent);
   });
 }
 
@@ -5751,7 +5751,7 @@ function printAdvanceDonationForm(data){
       w.document.open(); w.document.write(html); w.document.close();
     })
     .withFailureHandler(function(e){ Swal.close(); if(w)w.close(); Swal.fire('เกิดข้อผิดพลาด',e.message||'สร้างเอกสารไม่ได้','error'); })
-    .buildAdvanceDonationPrintHtml(data);
+    .buildAdvanceDonationPrintHtml(ECARD_TOKEN,data);
 }
 
 /* ════════ เซ็นชื่อบนมือถือ → PDF ════════ */
