@@ -4462,7 +4462,8 @@ function redirectAfterLogin(result) {
     var open = window.__postLoginOpen === 'blood_request' ? '&open=blood_request' : '';   // whitelist ค่าเดียว
     window.location.href = baseUrl + '?action=admin&token=' + encodeURIComponent(result.token) + open;
   } else {
-    window.location.href = baseUrl + '?action=user&token=' + encodeURIComponent(result.token);
+    localStorage.setItem('sessionInfo', localStorage.getItem('sessionInfo_user') || '');
+    window.location.href = 'ecard-test.html';
   }
 }
 
